@@ -1,0 +1,14 @@
+# AuditERP Environment Variables Template
+# Copy this to .env.local for development
+
+# ERPNext API Configuration
+NEXT_PUBLIC_ERPNEXT_API_URL=https://api.cberp.eu
+NEXT_PUBLIC_APP_NAME=AuditERP
+NEXT_PUBLIC_APP_URL=https://cberp.eu
+
+# Optional: API Authentication (if using API keys instead of session)
+# ERPNEXT_API_KEY=your_api_key_here
+# ERPNEXT_API_SECRET=your_api_secret_here
+
+# Development
+# NEXT_PUBLIC_ERPNEXT_API_URL=http://localhost:8000

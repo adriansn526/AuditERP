@@ -1,0 +1,473 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms" {
+  strategy: "class";
+}
+
+/* Reusable form control utility for inputs/selects/textareas */
+.form-control {
+  @apply w-full bg-white border border-gray-400 rounded px-3 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600;
+}
+
+/* Use Tailwind Forms plugin normalized styles per element */
+input.form-control { @apply form-input; }
+select.form-control { @apply form-select; }
+textarea.form-control { @apply form-textarea; }
+
+/* Ensure higher-contrast placeholders globally for the shared control */
+.form-control::placeholder {
+  @apply text-gray-600 opacity-100;
+}
+
+/* Better contrast for disabled/read-only controls */
+.form-control:disabled,
+.form-control[disabled] {
+  @apply opacity-100 text-gray-700 placeholder-gray-600 bg-gray-100 border-gray-300 cursor-not-allowed;
+}
+
+.form-control[readonly] {
+  @apply opacity-100 text-gray-700 placeholder-gray-600 bg-gray-50;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+/* Article Content Typography */
+.article-content h1, .article-content h2, .article-content h3, .article-content h4, .article-content h5, .article-content h6 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1f2937;
+}
+
+.article-content h1 {
+  font-size: 2.5rem;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 1rem;
+}
+
+.article-content h2 {
+  font-size: 2rem;
+  margin-top: 3.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+}
+
+.article-content h3 {
+  font-size: 1.5rem;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+  color: #1e40af;
+}
+
+.article-content h4 {
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: #374151;
+}
+
+.article-content p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+  color: #1f2937;
+}
+
+.article-content a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.article-content a:hover {
+  text-decoration: underline;
+}
+
+.article-content strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.article-content em {
+  color: #374151;
+  font-style: italic;
+}
+
+.article-content ul, .article-content ol {
+  margin: 2rem 0;
+  padding-left: 2rem;
+}
+
+.article-content li {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.article-content blockquote {
+  border-left: 4px solid #3b82f6;
+  background-color: #eff6ff;
+  padding: 1.5rem 2rem;
+  margin: 2.5rem 0;
+  font-style: italic;
+  color: #374151;
+  font-size: 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.article-content img:not(.gallery img) {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  margin: 2.5rem 0;
+}
+
+.article-content code {
+  background-color: #f3f4f6;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-weight: 500;
+}
+
+.article-content pre {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  margin: 2.5rem 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+
+/* WordPress Native Gallery Styles - Complete Reset */
+.article-content .gallery {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  margin: 2rem 0 !important;
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  justify-content: center !important;
+}
+
+.article-content .gallery figure.gallery-item {
+  flex: 0 0 calc(100% - 0.5rem) !important;
+  margin: 0 !important;
+  position: relative !important;
+  cursor: pointer !important;
+  background-color: #ffffff !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  aspect-ratio: 4/3 !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+  min-height: 250px !important;
+  height: 250px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #e5e7eb !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.article-content .gallery figure.gallery-item .gallery-icon {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+.article-content .gallery figure.gallery-item .gallery-icon a {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: relative !important;
+  background-color: transparent !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+/* Remove gallery icon hover effect */
+
+@media (min-width: 640px) {
+  .article-content .gallery figure.gallery-item {
+    flex: 0 0 calc(50% - 0.5rem) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .article-content .gallery figure.gallery-item {
+    flex: 0 0 calc(33.333% - 0.67rem) !important;
+  }
+}
+
+/* Custom Gallery Container Styles */
+.gallery-container {
+  margin: 3rem 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-container .gallery {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 2rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 640px) {
+  .gallery-container .gallery {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-container .gallery {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* WordPress Native Gallery Items */
+.article-content .gallery .gallery-item {
+  position: relative !important;
+  cursor: pointer !important;
+  background-color: #f3f4f6 !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  aspect-ratio: 4/3 !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+  min-height: 250px !important;
+  height: 250px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #e5e7eb !important;
+  margin: 0 !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove gallery item hover effects */
+
+/* Custom Gallery Items */
+.gallery-item {
+  position: relative !important;
+  cursor: pointer !important;
+  background-color: #ffffff !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  aspect-ratio: 4/3 !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+  min-height: 300px !important;
+  height: 300px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+/* Remove custom gallery item hover effects */
+
+.gallery-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: none !important;
+  display: block !important;
+  transform-origin: center center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+  z-index: auto !important;
+  transform: none !important;
+}
+
+/* Remove gallery item image hover scale effect */
+
+.gallery-overlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 0.3s ease !important;
+  pointer-events: none !important;
+}
+
+/* Remove hover overlay effect */
+
+.gallery-icon {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.gallery-icon a {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+/* Remove hover effect for gallery icon */
+
+/* Override WordPress default gallery styles */
+.gallery-container .gallery figure,
+.gallery-container .gallery .gallery-item {
+  margin: 0 !important;
+  float: none !important;
+  width: auto !important;
+  height: 300px !important;
+  display: block !important;
+}
+
+.gallery-container .gallery figure img,
+.gallery-container .gallery .gallery-item img {
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* WordPress Native Gallery Images - Force always visible */
+.article-content .gallery figure.gallery-item img,
+.article-content .gallery .gallery-item .gallery-icon img,
+.article-content .gallery .gallery-item .gallery-icon a img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1 !important;
+  transition: none !important;
+  background-color: transparent !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: none !important;
+}
+
+/* Force visibility on all possible gallery image selectors - Override any hiding */
+.gallery img,
+.gallery-item img,
+figure.gallery-item img,
+.gallery-icon img,
+.wp-block-gallery img,
+.blocks-gallery-item img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  transform: none !important;
+  filter: none !important;
+  clip: none !important;
+  clip-path: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: none !important;
+}
+
+/* Remove any JavaScript-applied styles that might hide images */
+.gallery img[style],
+.gallery-item img[style],
+figure.gallery-item img[style] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+/* Remove any potential hiding CSS that might be applied on load */
+.gallery img[style*="opacity"],
+.gallery-item img[style*="opacity"],
+.gallery img[style*="visibility"],
+.gallery-item img[style*="visibility"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.article-content .gallery .gallery-item .gallery-icon {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+.article-content .gallery .gallery-item .gallery-icon a {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+/* Remove image hover transform effect */
+
+/* Ensure all gallery images fill their containers completely */
+.gallery img,
+.gallery-item img,
+.gallery figure img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
